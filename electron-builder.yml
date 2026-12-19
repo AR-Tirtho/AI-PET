@@ -1,0 +1,34 @@
+appId: com.aipet.app
+productName: AI Pet
+copyright: Copyright © 2026
+directories:
+  buildResources: build
+  output: dist
+npmRebuild: false
+files:
+  - out/**/*
+  - package.json
+extraResources:
+  - from: resources
+    to: assets
+    filter:
+      - '*.png'
+asarUnpack:
+  - node_modules/better-sqlite3/**
+  - node_modules/get-windows/**
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: AI-Pet-${version}-Setup.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: AI Pet
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
